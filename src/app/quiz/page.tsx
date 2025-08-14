@@ -38,7 +38,7 @@ export default function QuizPage() {
     const newScore = score + optionScore;
     setScore(newScore);
 
-    if (currentQuestionIndex === TESTIMONIAL_BREAK_INDEX -1) {
+    if (currentQuestionIndex === TESTIMONIAL_BREAK_INDEX) {
         setShowTestimonial(true);
         return;
     }
@@ -117,7 +117,7 @@ export default function QuizPage() {
                         <CarouselContent>
                             <CarouselItem>
                                 <div className="p-1">
-                                    <Image src="https://placehold.co/400x500.png" alt="Depoimento 1" width={400} height={500} className="rounded-lg" data-ai-hint="testimonial person" />
+                                    <Image src="https://i.imgur.com/kuKFE07.png" alt="Depoimento 1" width={400} height={500} className="rounded-lg" data-ai-hint="testimonial person" />
                                 </div>
                             </CarouselItem>
                             <CarouselItem>
