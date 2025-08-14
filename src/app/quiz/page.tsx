@@ -122,7 +122,7 @@ export default function QuizPage() {
                             </CarouselItem>
                             <CarouselItem>
                                <div className="p-1">
-                                    <Image src="https://placehold.co/400x500.png" alt="Depoimento 2" width={400} height={500} className="rounded-lg" data-ai-hint="happy person" />
+                                    <Image src="https://i.imgur.com/roAyshg.png" alt="Depoimento 2" width={400} height={500} className="rounded-lg" data-ai-hint="testimonial person" />
                                 </div>
                             </CarouselItem>
                         </CarouselContent>
