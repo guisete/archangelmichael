@@ -8,9 +8,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { AngelWing } from '@/components/icons/angel-wing';
+import { Input } from '@/components/ui/input';
 
 export default function QuizPage() {
   const router = useRouter();
+  const [name, setName] = useState('');
+  const [quizStarted, setQuizStarted] = useState(false);
   const [currentStageIndex, setCurrentStageIndex] = useState(0);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [score, setScore] = useState(0);
@@ -22,6 +25,13 @@ export default function QuizPage() {
   const totalQuestionsInQuiz = quizData.reduce((acc, stage) => acc + stage.questions.length, 0);
   const questionsAnswered = quizData.slice(0, currentStageIndex).reduce((acc, stage) => acc + stage.questions.length, 0) + currentQuestionIndex;
 
+  const handleStartQuiz = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (name.trim()) {
+      setQuizStarted(true);
+    }
+  };
+  
   const handleAnswer = (optionScore: number) => {
     setDirection(1);
     setScore(prev => prev + optionScore);
@@ -61,6 +71,31 @@ export default function QuizPage() {
       opacity: 0
     })
   };
+  
+  if (!quizStarted) {
+    return (
+      <div className="container mx-auto px-4 py-8 flex flex-col items-center justify-center min-h-[calc(100vh-80px)]">
+        <Card className="w-full max-w-md shadow-xl">
+          <CardHeader>
+            <CardTitle className="text-3xl font-headline text-center">Antes de começarmos...</CardTitle>
+            <CardDescription className="text-center">Qual é o seu nome?</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleStartQuiz} className="flex flex-col gap-4">
+              <Input 
+                value={name} 
+                onChange={(e) => setName(e.target.value)} 
+                placeholder="Digite seu nome" 
+                required 
+                className="text-center text-lg h-12"
+              />
+              <Button type="submit" size="lg">Começar Quiz</Button>
+            </form>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
   return (
     <div className="container mx-auto px-4 py-8 flex flex-col items-center">
@@ -113,7 +148,7 @@ export default function QuizPage() {
                 <div className="text-center">
                     <p className="text-muted-foreground">Pergunta {currentQuestionIndex + 1}/{currentStage.questions.length}</p>
                     <CardDescription className="text-2xl my-6 min-h-[6rem] flex items-center justify-center">
-                    {currentQuestion.text}
+                      {name}, {currentQuestion.text.charAt(0).toLowerCase() + currentQuestion.text.slice(1)}
                     </CardDescription>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
