@@ -91,6 +91,8 @@ export default function QuizPage() {
     })
   };
   
+  const videoEmbedHtml = `<div id="ifr_689e516094343208504f0cfd_wrapper" style="margin: 0 auto; width: 100%; max-width: 400px;"> <div style="position: relative; padding: 177.77777777777777% 0 0 0;" id="ifr_689e516094343208504f0cfd_aspect"> <iframe frameborder="0" allowfullscreen src="about:blank" id="ifr_689e516094343208504f0cfd" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" referrerpolicy="origin" onload=" this.onload=null, this.src='https://scripts.converteai.net/eb579881-cd3f-4188-ab9e-e6a7a2bb9f69/players/689e516094343208504f0cfd/v4/embed.html' +(location.search||'?') +'&vl=' +encodeURIComponent(location.href)"></iframe> </div> </div>`;
+
   return (
     <div className="container mx-auto px-4 py-8 flex flex-col items-center min-h-screen justify-center">
       {!quizStarted ? (
@@ -183,6 +185,7 @@ export default function QuizPage() {
                     <CardDescription>Veja uma mensagem especial para você.</CardDescription>
                 </CardHeader>
                 <CardContent className="flex flex-col items-center gap-6">
+                    <div dangerouslySetInnerHTML={{ __html: videoEmbedHtml }} />
                     <a
                       href="https://checkout.vendeagora.com/api/public/shopify?product=917541223684&store=9175"
                       className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-11 px-8 font-body animate-pulse-strong bg-accent hover:bg-accent/90 text-accent-foreground shadow-lg shadow-accent/50"
