@@ -91,7 +91,7 @@ export default function QuizPage() {
     })
   };
   
-  const videoEmbedHtml = `<div id="ifr_689e516094343208504f0cfd_wrapper" style="margin: 0 auto; width: 100%; max-width: 400px;"> <div style="position: relative; padding: 177.77777777777777% 0 0 0;" id="ifr_689e516094343208504f0cfd_aspect"> <iframe frameborder="0" allowfullscreen src="about:blank" id="ifr_689e516094343208504f0cfd" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" referrerpolicy="origin" onload=" this.onload=null, this.src='https://scripts.converteai.net/eb579881-cd3f-4188-ab9e-e6a7a2bb9f69/players/689e516094343208504f0cfd/v4/embed.html' +(location.search||'?') +'&vl=' +encodeURIComponent(location.href)"></iframe> </div> </div>`;
+  const videoEmbedHtml = `<vturb-smartplayer id="vid-689e516094343208504f0cfd" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"></vturb-smartplayer>`;
 
   return (
     <div className="container mx-auto px-4 py-8 flex flex-col items-center min-h-screen justify-center">
