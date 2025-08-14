@@ -79,24 +79,31 @@ export default function QuizPage() {
       <Header />
       <div className="container mx-auto px-4 py-8 flex flex-col items-center min-h-[calc(100vh-80px)] justify-center">
         {!quizStarted ? (
-          <Card className="w-full max-w-md shadow-xl">
-            <CardHeader>
-              <CardTitle className="text-3xl font-headline text-center">Antes de começarmos...</CardTitle>
-              <CardDescription className="text-center">Qual é o seu nome?</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <form onSubmit={handleStartQuiz} className="flex flex-col gap-4">
-                <Input 
-                  value={name} 
-                  onChange={(e) => setName(e.target.value)} 
-                  placeholder="Digite seu nome" 
-                  required 
-                  className="text-center text-lg h-12"
-                />
-                <Button type="submit" size="lg">Começar Quiz</Button>
-              </form>
-            </CardContent>
-          </Card>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5 }}
+            className="w-full max-w-md"
+          >
+            <Card className="shadow-xl">
+              <CardHeader>
+                <CardTitle className="text-3xl font-headline text-center">Antes de começarmos...</CardTitle>
+                <CardDescription className="text-center">Qual é o seu nome?</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <form onSubmit={handleStartQuiz} className="flex flex-col gap-4">
+                  <Input 
+                    value={name} 
+                    onChange={(e) => setName(e.target.value)} 
+                    placeholder="Digite seu nome" 
+                    required 
+                    className="text-center text-lg h-12"
+                  />
+                  <Button type="submit" size="lg">Começar Quiz</Button>
+                </form>
+              </CardContent>
+            </Card>
+          </motion.div>
         ) : (
           <Card className="w-full max-w-3xl shadow-xl">
             <CardHeader>
@@ -156,7 +163,7 @@ export default function QuizPage() {
                             key={option.text}
                             onClick={() => handleAnswer(option.score)}
                             variant="outline"
-                            className="h-auto whitespace-normal text-sm text-center justify-center p-2"
+                            className="h-auto whitespace-normal text-sm text-center justify-center p-3"
                         >
                             {option.text}
                         </Button>
