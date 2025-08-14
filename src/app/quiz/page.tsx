@@ -12,6 +12,7 @@ import { Input } from '@/components/ui/input';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import Image from 'next/image';
 import Link from 'next/link';
+import VideoPlayer from '@/components/ui/video-player';
 
 const TESTIMONIAL_BREAK_INDEX = 7; // Show after question 8 (index 7)
 const SECOND_TESTIMONIAL_BREAK_INDEX = 12; // Show after question 13 (index 12)
@@ -91,8 +92,6 @@ export default function QuizPage() {
     })
   };
   
-  const videoEmbedHtml = `<vturb-smartplayer id="vid-689e516094343208504f0cfd" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"></vturb-smartplayer>`;
-
   return (
     <div className="container mx-auto px-4 py-8 flex flex-col items-center min-h-screen justify-center">
       {!quizStarted ? (
@@ -185,7 +184,7 @@ export default function QuizPage() {
                     <CardDescription>Veja uma mensagem especial para você.</CardDescription>
                 </CardHeader>
                 <CardContent className="flex flex-col items-center gap-6">
-                    <div dangerouslySetInnerHTML={{ __html: videoEmbedHtml }} />
+                    <VideoPlayer />
                     <a
                       href="https://checkout.vendeagora.com/api/public/shopify?product=917541223684&store=9175"
                       className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-11 px-8 font-body animate-pulse-strong bg-accent hover:bg-accent/90 text-accent-foreground shadow-lg shadow-accent/50"
