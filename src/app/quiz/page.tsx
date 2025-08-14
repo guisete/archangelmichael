@@ -129,7 +129,7 @@ export default function QuizPage() {
                 animate="center"
                 exit="exit"
                 transition={{ duration: 0.5 }}
-                className="text-center flex flex-col justify-center items-center h-full absolute inset-0 p-6"
+                className="text-center flex flex-col justify-center items-center h-full absolute inset-0 p-4 sm:p-6"
               >
                 <h2 className="text-2xl font-bold font-headline text-accent">{currentStage.feedback.message}</h2>
                 <p className="mt-4 text-lg italic">"{currentStage.feedback.reflection}"</p>
@@ -144,7 +144,7 @@ export default function QuizPage() {
                 animate="center"
                 exit="exit"
                 transition={{ duration: 0.5 }}
-                className="absolute inset-0 p-6 flex flex-col justify-center"
+                className="absolute inset-0 p-4 sm:p-6 flex flex-col justify-center"
               >
                 <div className="text-center">
                     <p className="text-muted-foreground">Pergunta {currentQuestionIndex + 1}/{currentStage.questions.length}</p>
@@ -158,7 +158,7 @@ export default function QuizPage() {
                         key={option.text}
                         onClick={() => handleAnswer(option.score)}
                         variant="outline"
-                        className="h-auto py-2 px-4 whitespace-normal text-sm"
+                        className="h-auto py-3 px-4 whitespace-normal text-sm"
                     >
                         {option.text}
                     </Button>
