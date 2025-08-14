@@ -12,7 +12,7 @@ export default function Home() {
             <Feather className="w-10 h-10 text-accent" />
           </div>
           <CardTitle className="font-headline text-4xl md:text-5xl tracking-tight">
-            Check-In Espiritual Arcanjo Miguel
+            Descubra como viver uma Quaresma poderosa com o Arcanjo Miguel
           </CardTitle>
           <CardDescription className="text-lg md:text-xl pt-2">
             Descubra seu perfil espiritual e receba orientação personalizada para sua jornada.
