@@ -182,6 +182,23 @@ export default function QuizPage() {
                     <CardDescription>Clique no botão abaixo para receber seu presente.</CardDescription>
                 </CardHeader>
                 <CardContent className="flex flex-col items-center gap-6 pt-6">
+                    <div className="my-6">
+                      <div dangerouslySetInnerHTML={{
+                        __html: `
+                          <script type="text/javascript"> 
+                            var s=document.createElement("script"); 
+                            s.src="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/sdk.js"; 
+                            s.async=true;
+                            document.head.appendChild(s); 
+                          </script> 
+                          <div id="ifr_689e516094343208504f0cfd_wrapper" style="margin: 0 auto; width: 100%; max-width: 400px;"> 
+                            <div style="position: relative; padding: 177.77777777777777% 0 0 0;" id="ifr_689e516094343208504f0cfd_aspect"> 
+                              <iframe frameborder="0" allowfullscreen src="about:blank" id="ifr_689e516094343208504f0cfd" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" referrerpolicy="origin" onload="this.onload=null, this.src='https://scripts.converteai.net/eb579881-cd3f-4188-ab9e-e6a7a2bb9f69/players/689e516094343208504f0cfd/v4/embed.html' +(location.search||'?') +'&vl=' +encodeURIComponent(location.href)"></iframe> 
+                            </div> 
+                          </div>
+                        `
+                      }} />
+                    </div>
                     <a
                       href="https://checkout.vendeagora.com/api/public/shopify?product=917541223684&store=9175"
                       className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-11 px-8 font-body animate-pulse-strong bg-accent hover:bg-accent/90 text-accent-foreground shadow-lg shadow-accent/50"
