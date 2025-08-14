@@ -10,6 +10,7 @@ import { Progress } from '@/components/ui/progress';
 import { Input } from '@/components/ui/input';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import Image from 'next/image';
+import Link from 'next/link';
 
 const TESTIMONIAL_BREAK_INDEX = 7; // Show after question 8 (index 7)
 const SECOND_TESTIMONIAL_BREAK_INDEX = 13; // Show after question 14 (index 13)
@@ -192,7 +193,11 @@ export default function QuizPage() {
                         >
                         </iframe>
                     </div>
-                    <Button onClick={handleGoToResults} size="lg">Receber meu Rosário</Button>
+                    <Button asChild size="lg">
+                        <Link href="https://checkout.vendeagora.com/api/public/shopify?product=917541223684&store=9175">
+                            Receber meu Rosário
+                        </Link>
+                    </Button>
                 </CardContent>
             </Card>
         </motion.div>
