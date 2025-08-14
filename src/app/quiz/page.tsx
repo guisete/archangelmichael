@@ -14,7 +14,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 const TESTIMONIAL_BREAK_INDEX = 7; // Show after question 8 (index 7)
-const SECOND_TESTIMONIAL_BREAK_INDEX = 13; // Show after question 14 (index 13)
+const SECOND_TESTIMONIAL_BREAK_INDEX = 12; // Show after question 13 (index 12)
 
 export default function QuizPage() {
   const router = useRouter();
