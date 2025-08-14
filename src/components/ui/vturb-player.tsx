@@ -13,7 +13,7 @@ export function VturbPlayer() {
       script.async = true;
       
       const iframeContainer = document.createElement("div");
-      iframeContainer.id = "ifr_689e516094343208504f0cfd_wrapper";
+      iframeContainer.id = "ifr_689e5ebb94343208504f1b5f_wrapper";
       iframeContainer.style.margin = "0 auto";
       iframeContainer.style.width = "100%";
       iframeContainer.style.maxWidth = "400px";
@@ -23,7 +23,7 @@ export function VturbPlayer() {
       aspectContainer.style.padding = "177.77777777777777% 0 0 0";
 
       const iframe = document.createElement("iframe");
-      iframe.id = "ifr_689e516094343208504f0cfd";
+      iframe.id = "ifr_689e5ebb94343208504f1b5f";
       iframe.src = "about:blank";
       iframe.style.position = "absolute";
       iframe.style.top = "0";
@@ -35,7 +35,7 @@ export function VturbPlayer() {
       iframe.setAttribute("referrerpolicy", "origin");
       iframe.onload = () => {
         iframe.onload = null;
-        iframe.src = `https://scripts.converteai.net/eb579881-cd3f-4188-ab9e-e6a7a2bb9f69/players/689e516094343208504f0cfd/v4/embed.html?vl=${encodeURIComponent(location.href)}`;
+        iframe.src = `https://scripts.converteai.net/eb579881-cd3f-4188-ab9e-e6a7a2bb9f69/players/689e5ebb94343208504f1b5f/v4/embed.html?vl=${encodeURIComponent(location.href)}`;
       };
       
       aspectContainer.appendChild(iframe);
