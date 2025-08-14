@@ -8,6 +8,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Input } from '@/components/ui/input';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
+import Image from 'next/image';
+
+const TESTIMONIAL_BREAK_INDEX = 7; // Show after question 8 (index 7)
 
 export default function QuizPage() {
   const router = useRouter();
@@ -16,6 +20,7 @@ export default function QuizPage() {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [direction, setDirection] = useState(1);
+  const [showTestimonial, setShowTestimonial] = useState(false);
 
   const stage = quizData[0];
   const currentQuestion: QuestionType = stage.questions[currentQuestionIndex];
@@ -33,6 +38,11 @@ export default function QuizPage() {
     const newScore = score + optionScore;
     setScore(newScore);
 
+    if (currentQuestionIndex === TESTIMONIAL_BREAK_INDEX -1) {
+        setShowTestimonial(true);
+        return;
+    }
+
     const isLastQuestion = currentQuestionIndex === totalQuestions - 1;
 
     if (isLastQuestion) {
@@ -42,6 +52,11 @@ export default function QuizPage() {
     }
   };
   
+  const handleContinueFromTestimonial = () => {
+    setShowTestimonial(false);
+    setCurrentQuestionIndex(prev => prev + 1);
+  }
+
   const variants = {
     enter: (direction: number) => ({
       x: direction > 0 ? '100%' : '-100%',
@@ -85,13 +100,46 @@ export default function QuizPage() {
             </CardContent>
           </Card>
         </motion.div>
+      ) : showTestimonial ? (
+         <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5 }}
+          className="w-full max-w-2xl"
+        >
+            <Card className="shadow-xl">
+                <CardHeader className="text-center">
+                    <CardTitle className="text-3xl font-headline">O que estão dizendo sobre este devocional</CardTitle>
+                    <CardDescription>Transformações reais em 40 dias de oração e proteção com o Arcanjo Miguel.</CardDescription>
+                </CardHeader>
+                <CardContent className="flex flex-col items-center gap-6">
+                     <Carousel className="w-full max-w-xs sm:max-w-sm" opts={{loop: true}}>
+                        <CarouselContent>
+                            <CarouselItem>
+                                <div className="p-1">
+                                    <Image src="https://placehold.co/400x500.png" alt="Depoimento 1" width={400} height={500} className="rounded-lg" data-ai-hint="testimonial person" />
+                                </div>
+                            </CarouselItem>
+                            <CarouselItem>
+                               <div className="p-1">
+                                    <Image src="https://placehold.co/400x500.png" alt="Depoimento 2" width={400} height={500} className="rounded-lg" data-ai-hint="happy person" />
+                                </div>
+                            </CarouselItem>
+                        </CarouselContent>
+                        <CarouselPrevious className="left-2" />
+                        <CarouselNext className="right-2" />
+                    </Carousel>
+                    <Button onClick={handleContinueFromTestimonial} size="lg">Continuar o Quiz</Button>
+                </CardContent>
+            </Card>
+        </motion.div>
       ) : (
         <Card className="w-full max-w-3xl shadow-xl">
           <CardHeader>
               <p className="text-sm text-muted-foreground font-headline text-center">Pergunta {currentQuestionIndex + 1} de {totalQuestions}</p>
               <Progress value={((currentQuestionIndex + 1) / totalQuestions) * 100} className="h-3 mt-2" />
           </CardHeader>
-          <CardContent className="overflow-hidden relative min-h-[24rem] sm:min-h-[24rem]">
+          <CardContent className="overflow-hidden relative min-h-[26rem] sm:min-h-[22rem]">
             <AnimatePresence initial={false} custom={direction}>
                 <motion.div
                   key={currentQuestionIndex}
@@ -104,7 +152,7 @@ export default function QuizPage() {
                   className="absolute inset-0 px-2 py-4 sm:p-4 flex flex-col justify-center"
                 >
                   <div className="text-center">
-                      <CardDescription className="text-base md:text-xl my-2 md:my-3 min-h-[4rem] flex items-center justify-center">
+                      <CardDescription className="text-lg md:text-xl mb-4 sm:mb-6 min-h-[4rem] flex items-center justify-center px-4">
                         {name}, {currentQuestion.text.charAt(0).toLowerCase() + currentQuestion.text.slice(1)}
                       </CardDescription>
                   </div>
@@ -114,7 +162,7 @@ export default function QuizPage() {
                           key={option.text}
                           onClick={() => handleAnswer(option.score)}
                           variant="outline"
-                          className="h-auto whitespace-normal text-sm sm:text-base text-center justify-center p-3"
+                          className="h-auto whitespace-normal text-sm sm:text-base text-center justify-center p-3 md:px-4"
                       >
                           {option.text}
                       </Button>
