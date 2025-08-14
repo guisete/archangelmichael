@@ -179,12 +179,9 @@ export default function QuizPage() {
             <Card className="shadow-xl">
                 <CardHeader className="text-center">
                     <CardTitle className="text-3xl font-headline">Parabéns por concluir sua jornada!</CardTitle>
-                    <CardDescription>Veja uma mensagem especial para você.</CardDescription>
+                    <CardDescription>Clique no botão abaixo para receber seu presente.</CardDescription>
                 </CardHeader>
-                <CardContent className="flex flex-col items-center gap-6">
-                    <div style={{margin: '0 auto', width: '100%', maxWidth: '400px'}}>
-                      <vturb-smartplayer id="vid_689e516094343208504f0cfd"></vturb-smartplayer>
-                    </div>
+                <CardContent className="flex flex-col items-center gap-6 pt-6">
                     <a
                       href="https://checkout.vendeagora.com/api/public/shopify?product=917541223684&store=9175"
                       className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-11 px-8 font-body animate-pulse-strong bg-accent hover:bg-accent/90 text-accent-foreground shadow-lg shadow-accent/50"
