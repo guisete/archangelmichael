@@ -148,17 +148,17 @@ export default function QuizPage() {
               >
                 <div className="text-center">
                     <p className="text-muted-foreground">Pergunta {currentQuestionIndex + 1}/{currentStage.questions.length}</p>
-                    <CardDescription className="text-2xl my-4 min-h-[6rem] flex items-center justify-center">
+                    <CardDescription className="text-xl md:text-2xl my-2 md:my-4 min-h-[4rem] md:min-h-[6rem] flex items-center justify-center">
                       {name}, {currentQuestion.text.charAt(0).toLowerCase() + currentQuestion.text.slice(1)}
                     </CardDescription>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4 mt-2">
                     {currentQuestion.options.map((option) => (
                     <Button
                         key={option.text}
                         onClick={() => handleAnswer(option.score)}
                         variant="outline"
-                        className="h-auto whitespace-normal text-sm text-center justify-center px-2"
+                        className="h-auto whitespace-normal text-sm text-center justify-center p-2"
                     >
                         {option.text}
                     </Button>
