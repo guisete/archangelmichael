@@ -1,9 +1,11 @@
+
 'use client';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Feather, Home, BookOpen, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { AnimatedButton } from '@/components/ui/animated-button';
 import { cn } from '@/lib/utils';
 
 const navItems = [
@@ -31,9 +33,9 @@ export function Header() {
             ))}
           </nav>
           <div className="md:hidden">
-            <Button asChild>
+            <AnimatedButton asChild>
                 <Link href="/quiz">Começar Quiz</Link>
-            </Button>
+            </AnimatedButton>
           </div>
         </div>
       </div>

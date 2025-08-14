@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -5,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { quizData, Question as QuestionType } from '@/lib/quiz-data';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { AnimatedButton } from '@/components/ui/animated-button';
 import { Progress } from '@/components/ui/progress';
 import { Input } from '@/components/ui/input';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
@@ -113,7 +114,7 @@ export default function QuizPage() {
                   required 
                   className="text-center text-lg h-12"
                 />
-                <Button type="submit" size="lg">Começar Quiz</Button>
+                <AnimatedButton type="submit" size="lg">Começar Quiz</AnimatedButton>
               </form>
             </CardContent>
           </Card>
@@ -147,7 +148,7 @@ export default function QuizPage() {
                         <CarouselPrevious className="left-2" />
                         <CarouselNext className="right-2" />
                     </Carousel>
-                    <Button onClick={handleContinueFromTestimonial} size="lg">Continuar o Quiz</Button>
+                    <AnimatedButton onClick={handleContinueFromTestimonial} size="lg">Continuar o Quiz</AnimatedButton>
                 </CardContent>
             </Card>
         </motion.div>
@@ -165,7 +166,7 @@ export default function QuizPage() {
                </CardHeader>
                <CardContent className="flex flex-col items-center gap-6">
                     <Image src="https://i.imgur.com/cz8iobZ.png" alt="Depoimento 3" width={400} height={500} className="rounded-lg" data-ai-hint="testimonial person" />
-                    <Button onClick={handleContinueFromSecondTestimonial} size="lg">Continuar o Quiz</Button>
+                    <AnimatedButton onClick={handleContinueFromSecondTestimonial} size="lg">Continuar o Quiz</AnimatedButton>
                </CardContent>
            </Card>
        </motion.div>
@@ -193,11 +194,11 @@ export default function QuizPage() {
                         >
                         </iframe>
                     </div>
-                    <Button asChild size="lg">
+                    <AnimatedButton asChild size="lg">
                         <Link href="https://checkout.vendeagora.com/api/public/shopify?product=917541223684&store=9175">
                             Receber meu Rosário
                         </Link>
-                    </Button>
+                    </AnimatedButton>
                 </CardContent>
             </Card>
         </motion.div>
@@ -226,14 +227,14 @@ export default function QuizPage() {
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2">
                       {currentQuestion.options.map((option) => (
-                      <Button
+                      <AnimatedButton
                           key={option.text}
                           onClick={() => handleAnswer(option.score)}
                           variant="outline"
                           className="h-auto whitespace-normal text-sm sm:text-base text-center justify-center p-3 md:px-4"
                       >
                           {option.text}
-                      </Button>
+                      </AnimatedButton>
                       ))}
                   </div>
                 </motion.div>

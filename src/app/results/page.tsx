@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Suspense, useEffect, useState } from "react";
@@ -7,7 +8,7 @@ import { getResults } from "./actions";
 import { type Profile } from "@/lib/quiz-data";
 import { type SelectPersonalizedResourcesOutput } from "@/ai/flows/select-personalized-resources";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { AnimatedButton } from "@/components/ui/animated-button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Award, Book, Heart, Flame, Shield, Star, Target } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -73,7 +74,7 @@ function ResultsContent() {
         return (
             <div className="text-center text-destructive">
                 <p>{error}</p>
-                <Button asChild className="mt-4"><Link href="/quiz">Tente Novamente</Link></Button>
+                <AnimatedButton asChild className="mt-4"><Link href="/quiz">Tente Novamente</Link></AnimatedButton>
             </div>
         );
     }
@@ -134,9 +135,9 @@ function ResultsContent() {
             </Card>
             
             <div className="text-center mt-8">
-                <Button asChild size="lg">
+                <AnimatedButton asChild size="lg">
                     <Link href="/quiz">Refazer o Quiz</Link>
-                </Button>
+                </AnimatedButton>
             </div>
         </div>
     );
