@@ -1,7 +1,11 @@
+
+'use client';
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export default function Home() {
   return (
@@ -20,11 +24,16 @@ export default function Home() {
             <p className="mb-8 text-muted-foreground">
               Participe de um quiz espiritual, acumule pontos e ganhe um presente especial: um <strong className="font-bold text-foreground">Rosário de pedras naturais.</strong>
             </p>
-            <Button asChild size="lg" className="font-bold text-lg">
-              <Link href="/quiz">
-                Comece Sua Jornada <ArrowRight className="ml-2" />
-              </Link>
-            </Button>
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Button asChild size="lg" className="font-bold text-lg">
+                <Link href="/quiz">
+                  Comece Sua Jornada <ArrowRight className="ml-2" />
+                </Link>
+              </Button>
+            </motion.div>
           </CardContent>
         </Card>
       </div>
