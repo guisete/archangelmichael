@@ -25,7 +25,6 @@ export default function RootLayout({
           {children}
         </main>
         <Toaster />
-        <Script src="https://player.vimeo.com/api/player.js" strategy="lazyOnload" />
       </body>
     </html>
   );

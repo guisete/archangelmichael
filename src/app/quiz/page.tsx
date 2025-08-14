@@ -183,17 +183,6 @@ export default function QuizPage() {
                     <CardDescription>Veja uma mensagem especial para você.</CardDescription>
                 </CardHeader>
                 <CardContent className="flex flex-col items-center gap-6">
-                    <div style={{padding:'177.78% 0 0 0',position:'relative', width: '100%'}}>
-                        <iframe 
-                            src="https://player.vimeo.com/video/1110079238?badge=0&autopause=0&player_id=0&app_id=58479" 
-                            frameBorder="0" 
-                            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" 
-                            style={{position:'absolute',top:0,left:0,width:'100%',height:'100%'}} 
-                            title="Finalization Video"
-                            allowFullScreen
-                        >
-                        </iframe>
-                    </div>
                     <a
                       href="https://checkout.vendeagora.com/api/public/shopify?product=917541223684&store=9175"
                       className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-11 px-8 font-body animate-pulse-strong bg-accent hover:bg-accent/90 text-accent-foreground shadow-lg shadow-accent/50"
