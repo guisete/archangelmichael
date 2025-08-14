@@ -123,7 +123,7 @@ export default function QuizPage() {
                 </div>
               </div>
             </CardHeader>
-            <CardContent className="overflow-hidden relative min-h-[24rem]">
+            <CardContent className="overflow-hidden relative min-h-[22rem]">
               <AnimatePresence initial={false} custom={direction}>
                 {showStageFeedback ? (
                   <motion.div
@@ -153,7 +153,7 @@ export default function QuizPage() {
                   >
                     <div className="text-center">
                         <p className="text-muted-foreground text-sm">Pergunta {currentQuestionIndex + 1}/{currentStage.questions.length}</p>
-                        <CardDescription className="text-base md:text-xl my-2 md:my-3 min-h-[4rem] flex items-center justify-center">
+                        <CardDescription className="text-base md:text-xl my-2 md:my-3 min-h-[3rem] sm:min-h-[4rem] flex items-center justify-center">
                           {name}, {currentQuestion.text.charAt(0).toLowerCase() + currentQuestion.text.slice(1)}
                         </CardDescription>
                     </div>
@@ -163,7 +163,7 @@ export default function QuizPage() {
                             key={option.text}
                             onClick={() => handleAnswer(option.score)}
                             variant="outline"
-                            className="h-auto whitespace-normal text-sm text-center justify-center p-3"
+                            className="h-auto whitespace-normal text-sm text-center justify-center p-2 sm:p-3"
                         >
                             {option.text}
                         </Button>
