@@ -23,6 +23,7 @@ export default function QuizPage() {
   const [direction, setDirection] = useState(1);
   const [showTestimonial, setShowTestimonial] = useState(false);
   const [showSecondTestimonial, setShowSecondTestimonial] = useState(false);
+  const [showFinalizationCard, setShowFinalizationCard] = useState(false);
 
   const stage = quizData[0];
   const currentQuestion: QuestionType = stage.questions[currentQuestionIndex];
@@ -53,7 +54,7 @@ export default function QuizPage() {
     const isLastQuestion = currentQuestionIndex === totalQuestions - 1;
 
     if (isLastQuestion) {
-      router.push(`/results?score=${newScore}`);
+      setShowFinalizationCard(true);
     } else {
       setCurrentQuestionIndex(prev => prev + 1);
     }
@@ -68,6 +69,10 @@ export default function QuizPage() {
     setShowSecondTestimonial(false);
     setCurrentQuestionIndex(prev => prev + 1);
   }
+
+  const handleGoToResults = () => {
+    router.push(`/results?score=${score}`);
+  };
 
   const variants = {
     enter: (direction: number) => ({
@@ -159,10 +164,30 @@ export default function QuizPage() {
                </CardHeader>
                <CardContent className="flex flex-col items-center gap-6">
                     <Image src="https://i.imgur.com/cz8iobZ.png" alt="Depoimento 3" width={400} height={500} className="rounded-lg" data-ai-hint="testimonial person" />
-                    <Button onClick={handleContinueFromSecondTestimonial} size="lg">Continuar para o resultado</Button>
+                    <Button onClick={handleContinueFromSecondTestimonial} size="lg">Continuar o Quiz</Button>
                </CardContent>
            </Card>
        </motion.div>
+      ) : showFinalizationCard ? (
+        <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5 }}
+            className="w-full max-w-2xl"
+        >
+            <Card className="shadow-xl">
+                <CardHeader className="text-center">
+                    <CardTitle className="text-3xl font-headline">Parabéns por concluir sua jornada!</CardTitle>
+                    <CardDescription>Veja uma mensagem especial para você.</CardDescription>
+                </CardHeader>
+                <CardContent className="flex flex-col items-center gap-6">
+                    <div className="w-full aspect-video bg-muted rounded-lg flex items-center justify-center">
+                        <span className="text-muted-foreground">O link do seu vídeo aparecerá aqui</span>
+                    </div>
+                    <Button onClick={handleGoToResults} size="lg">Ver Meus Resultados</Button>
+                </CardContent>
+            </Card>
+        </motion.div>
       ) : (
         <Card className="w-full max-w-3xl shadow-xl">
           <CardHeader>
