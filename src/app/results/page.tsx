@@ -9,7 +9,7 @@ import { type SelectPersonalizedResourcesOutput } from "@/ai/flows/select-person
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Award, Book, Heart, Pray, Shield, Star, Target } from "lucide-react";
+import { Award, Book, Heart, Flame, Shield, Star, Target } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 
 type ResultsData = {
@@ -86,7 +86,7 @@ function ResultsContent() {
     const { profile, resources } = data;
     
     const resourceItems = [
-        { icon: Pray, title: "Oração Recomendada", content: resources.prayer },
+        { icon: Flame, title: "Oração Recomendada", content: resources.prayer },
         { icon: Heart, title: "Novena Recomendada", content: resources.novena },
         { icon: Star, title: "Plano de Crescimento de 40 Dias", content: resources.growthPlan },
         { icon: Book, title: "Lista de Leitura", content: resources.readingList },
