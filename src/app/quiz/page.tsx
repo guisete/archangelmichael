@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { AngelWing } from '@/components/icons/angel-wing';
 import { Input } from '@/components/ui/input';
+import { cn } from '@/lib/utils';
 
 export default function QuizPage() {
   const router = useRouter();
@@ -157,7 +158,7 @@ export default function QuizPage() {
                         key={option.text}
                         onClick={() => handleAnswer(option.score)}
                         variant="outline"
-                        className="text-base h-auto min-h-[4rem] py-3 whitespace-normal justify-center"
+                        className="h-auto py-2 px-4 whitespace-normal text-sm"
                     >
                         {option.text}
                     </Button>
@@ -170,8 +171,4 @@ export default function QuizPage() {
       </Card>
     </div>
   );
-}
-
-function cn(arg0: string, arg1: string): string | undefined {
-    return [arg0, arg1].filter(Boolean).join(' ');
 }
