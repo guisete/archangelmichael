@@ -17,7 +17,7 @@ export default function Home() {
         </CardHeader>
         <CardContent>
           <p className="mb-8 text-muted-foreground">
-            Participe de um quiz espiritual, acumule pontos e ganhe um presente especial: um Rosário de pedras naturais.
+            Participe de um quiz espiritual, acumule pontos e ganhe um presente especial: um <strong className="font-bold text-accent animate-pulse">Rosário de pedras naturais.</strong>
           </p>
           <Button asChild size="lg" className="font-bold text-lg">
             <Link href="/quiz">
