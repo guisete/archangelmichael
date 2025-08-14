@@ -1,12 +1,10 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { BookOpen } from "lucide-react"
-import { Header } from "@/components/layout/header"
 
 export default function LibraryPage() {
   return (
     <>
-      <Header />
       <div className="container mx-auto px-4 py-8">
           <Card className="w-full max-w-4xl mx-auto shadow-xl">
               <CardHeader className="text-center">

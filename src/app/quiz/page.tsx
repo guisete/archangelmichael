@@ -10,7 +10,6 @@ import { Progress } from '@/components/ui/progress';
 import { AngelWing } from '@/components/icons/angel-wing';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
-import { Header } from '@/components/layout/header';
 
 export default function QuizPage() {
   const router = useRouter();
@@ -76,8 +75,7 @@ export default function QuizPage() {
   
   return (
     <>
-      <Header />
-      <div className="container mx-auto px-4 py-8 flex flex-col items-center min-h-[calc(100vh-80px)] justify-center">
+      <div className="container mx-auto px-4 py-8 flex flex-col items-center min-h-[calc(100vh)] justify-center">
         {!quizStarted ? (
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
@@ -123,7 +121,7 @@ export default function QuizPage() {
                 </div>
               </div>
             </CardHeader>
-            <CardContent className="overflow-hidden relative min-h-[22rem]">
+            <CardContent className="overflow-hidden relative min-h-[26rem] sm:min-h-[22rem]">
               <AnimatePresence initial={false} custom={direction}>
                 {showStageFeedback ? (
                   <motion.div
@@ -163,7 +161,7 @@ export default function QuizPage() {
                             key={option.text}
                             onClick={() => handleAnswer(option.score)}
                             variant="outline"
-                            className="h-auto whitespace-normal text-sm text-center justify-center p-2 sm:p-3"
+                            className="h-auto whitespace-normal text-sm sm:text-base text-center justify-center p-3"
                         >
                             {option.text}
                         </Button>

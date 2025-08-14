@@ -2,13 +2,11 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowRight } from 'lucide-react';
-import { Header } from '@/components/layout/header';
 
 export default function Home() {
   return (
     <>
-      <Header />
-      <div className="container mx-auto px-4 py-8 sm:py-16 flex items-center justify-center min-h-[calc(100vh-80px)]">
+      <div className="container mx-auto px-4 py-8 sm:py-16 flex items-center justify-center min-h-[calc(100vh)]">
         <Card className="w-full max-w-2xl text-center shadow-xl transform hover:scale-105 transition-transform duration-300">
           <CardHeader className="items-center pb-4">
             <CardTitle className="font-headline text-4xl md:text-5xl tracking-tight">
