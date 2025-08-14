@@ -192,7 +192,7 @@ export default function QuizPage() {
                         >
                         </iframe>
                     </div>
-                    <Button onClick={handleGoToResults} size="lg">Ver Meus Resultados</Button>
+                    <Button onClick={handleGoToResults} size="lg">Receber meu Rosário</Button>
                 </CardContent>
             </Card>
         </motion.div>
