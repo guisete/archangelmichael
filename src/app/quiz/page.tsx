@@ -26,8 +26,8 @@ export default function QuizPage() {
   const [showFinalizationCard, setShowFinalizationCard] = useState(false);
 
   const stage = quizData[0];
-  const currentQuestion: QuestionType = stage.questions[currentQuestionIndex];
   const totalQuestions = stage.questions.length;
+  const currentQuestion: QuestionType | undefined = stage.questions[currentQuestionIndex];
 
   const handleStartQuiz = (e: React.FormEvent) => {
     e.preventDefault();
@@ -196,7 +196,7 @@ export default function QuizPage() {
                 </CardContent>
             </Card>
         </motion.div>
-      ) : (
+      ) : currentQuestion ? (
         <Card className="w-full max-w-3xl shadow-xl">
           <CardHeader>
               <p className="text-sm text-muted-foreground font-headline text-center">Pergunta {currentQuestionIndex + 1} de {totalQuestions}</p>
@@ -235,7 +235,7 @@ export default function QuizPage() {
             </AnimatePresence>
           </CardContent>
         </Card>
-      )}
+      ) : null}
     </div>
   );
 }
