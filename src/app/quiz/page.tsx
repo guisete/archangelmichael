@@ -11,7 +11,6 @@ import { Progress } from '@/components/ui/progress';
 import { Input } from '@/components/ui/input';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import Image from 'next/image';
-import Link from 'next/link';
 
 const TESTIMONIAL_BREAK_INDEX = 7; // Show after question 8 (index 7)
 const SECOND_TESTIMONIAL_BREAK_INDEX = 12; // Show after question 13 (index 12)
