@@ -31,7 +31,7 @@ function ResultsDisplay() {
                 .then(setData)
                 .catch(err => {
                     console.error(err);
-                    setError("Failed to load your results. Please try again.");
+                    setError("Falha ao carregar seus resultados. Por favor, tente novamente.");
                 });
         } else {
             router.push('/');
@@ -42,7 +42,7 @@ function ResultsDisplay() {
         return (
             <div className="text-center text-destructive">
                 <p>{error}</p>
-                <Button asChild className="mt-4"><Link href="/quiz">Try Again</Link></Button>
+                <Button asChild className="mt-4"><Link href="/quiz">Tente Novamente</Link></Button>
             </div>
         );
     }
@@ -54,12 +54,12 @@ function ResultsDisplay() {
     const { profile, resources } = data;
     
     const resourceItems = [
-        { icon: Pray, title: "Recommended Prayer", content: resources.prayer },
-        { icon: Heart, title: "Recommended Novena", content: resources.novena },
-        { icon: Star, title: "40-Day Growth Plan", content: resources.growthPlan },
-        { icon: Book, title: "Reading List", content: resources.readingList },
-        { icon: Target, title: "Weekly Purpose", content: resources.weeklyPurpose },
-        { icon: Shield, title: "Special Intentions", content: resources.specialIntentions },
+        { icon: Pray, title: "Oração Recomendada", content: resources.prayer },
+        { icon: Heart, title: "Novena Recomendada", content: resources.novena },
+        { icon: Star, title: "Plano de Crescimento de 40 Dias", content: resources.growthPlan },
+        { icon: Book, title: "Lista de Leitura", content: resources.readingList },
+        { icon: Target, title: "Propósito Semanal", content: resources.weeklyPurpose },
+        { icon: Shield, title: "Intenções Especiais", content: resources.specialIntentions },
     ];
 
     return (
@@ -69,7 +69,7 @@ function ResultsDisplay() {
                     <div className="flex justify-center mb-4">
                         <Award className="w-16 h-16 text-accent" />
                     </div>
-                    <p className="text-lg font-semibold text-muted-foreground">Your Spiritual Profile</p>
+                    <p className="text-lg font-semibold text-muted-foreground">Seu Perfil Espiritual</p>
                     <CardTitle className="text-5xl font-headline">{profile.name}</CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -79,8 +79,8 @@ function ResultsDisplay() {
 
             <Card className="shadow-xl">
                 <CardHeader>
-                    <CardTitle className="font-headline text-3xl text-center">Your Personalized Resources</CardTitle>
-                    <CardDescription className="text-center">Here is some guidance for your spiritual journey, selected just for you.</CardDescription>
+                    <CardTitle className="font-headline text-3xl text-center">Seus Recursos Personalizados</CardTitle>
+                    <CardDescription className="text-center">Aqui está uma orientação para sua jornada espiritual, selecionada apenas para você.</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <Accordion type="single" collapsible defaultValue={resourceItems[0].title}>
@@ -103,7 +103,7 @@ function ResultsDisplay() {
             
             <div className="text-center mt-8">
                 <Button asChild size="lg">
-                    <Link href="/quiz">Retake the Quiz</Link>
+                    <Link href="/quiz">Refazer o Quiz</Link>
                 </Button>
             </div>
         </div>

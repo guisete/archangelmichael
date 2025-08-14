@@ -12,19 +12,19 @@ export default function Home() {
             <Feather className="w-10 h-10 text-accent" />
           </div>
           <CardTitle className="font-headline text-4xl md:text-5xl tracking-tight">
-            Archangel Michael Spiritual Check-In
+            Check-In Espiritual Arcanjo Miguel
           </CardTitle>
           <CardDescription className="text-lg md:text-xl pt-2">
-            Discover your spiritual profile and receive personalized guidance for your journey.
+            Descubra seu perfil espiritual e receba orientação personalizada para sua jornada.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <p className="mb-8 text-muted-foreground">
-            Embark on a 9-stage journey of self-reflection based on the nine choirs of angels. Answer 40 questions to understand your spiritual state and unlock a path to deeper faith and growth.
+            Embarque em uma jornada de 9 estágios de autorreflexão baseada nos nove coros de anjos. Responda a 40 perguntas para entender seu estado espiritual e desvendar um caminho para uma fé e crescimento mais profundos.
           </p>
           <Button asChild size="lg" className="font-bold text-lg">
             <Link href="/quiz">
-              Start Your Journey <ArrowRight className="ml-2" />
+              Comece Sua Jornada <ArrowRight className="ml-2" />
             </Link>
           </Button>
         </CardContent>

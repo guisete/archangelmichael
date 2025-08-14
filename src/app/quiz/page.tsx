@@ -67,7 +67,7 @@ export default function QuizPage() {
       <Card className="w-full max-w-3xl shadow-xl">
         <CardHeader>
           <div className="mb-4">
-            <p className="text-sm text-muted-foreground font-headline">Stage {currentStageIndex + 1} of {quizData.length}</p>
+            <p className="text-sm text-muted-foreground font-headline">Estágio {currentStageIndex + 1} de {quizData.length}</p>
             <CardTitle className="text-3xl font-headline">{currentStage.name}</CardTitle>
             <div className="relative mt-4">
               <Progress value={(questionsAnswered / totalQuestionsInQuiz) * 100} className="h-3" />
@@ -97,7 +97,7 @@ export default function QuizPage() {
               >
                 <h2 className="text-2xl font-bold font-headline text-accent">{currentStage.feedback.message}</h2>
                 <p className="mt-4 text-lg italic">"{currentStage.feedback.reflection}"</p>
-                <Button onClick={handleNextStage} className="mt-8">Continue to Next Stage</Button>
+                <Button onClick={handleNextStage} className="mt-8">Continuar para o Próximo Estágio</Button>
               </motion.div>
             ) : (
               <motion.div
@@ -111,7 +111,7 @@ export default function QuizPage() {
                 className="absolute inset-0 p-6"
               >
                 <div className="text-center">
-                    <p className="text-muted-foreground">Question {currentQuestionIndex + 1}/{currentStage.questions.length}</p>
+                    <p className="text-muted-foreground">Pergunta {currentQuestionIndex + 1}/{currentStage.questions.length}</p>
                     <CardDescription className="text-2xl my-6 min-h-[6rem] flex items-center justify-center">
                     {currentQuestion.text}
                     </CardDescription>

@@ -4,8 +4,8 @@ import { Header } from '@/components/layout/header';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Archangel Michael Spiritual Check-In',
-  description: 'A progressive quiz to find your spiritual profile and receive personalized guidance.',
+  title: 'Check-In Espiritual Arcanjo Miguel',
+  description: 'Um quiz progressivo para encontrar seu perfil espiritual e receber orientação personalizada.',
 };
 
 export default function RootLayout({
@@ -14,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="pt-BR" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

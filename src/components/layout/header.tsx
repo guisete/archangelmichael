@@ -7,9 +7,9 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 const navItems = [
-  { href: '/', label: 'Home', icon: Home },
+  { href: '/', label: 'Início', icon: Home },
   { href: '/quiz', label: 'Quiz', icon: Shield },
-  { href: '/library', label: 'Library', icon: BookOpen },
+  { href: '/library', label: 'Biblioteca', icon: BookOpen },
 ];
 
 export function Header() {
@@ -21,7 +21,7 @@ export function Header() {
         <div className="flex items-center justify-between h-20">
           <Link href="/" className="flex items-center gap-2 font-headline text-2xl font-bold text-foreground transition-colors hover:text-accent">
             <Feather className="h-7 w-7 text-accent" />
-            <span>St. Michael</span>
+            <span>São Miguel</span>
           </Link>
           <nav className="hidden md:flex items-center gap-2">
             {navItems.map((item) => (
@@ -32,7 +32,7 @@ export function Header() {
           </nav>
           <div className="md:hidden">
             <Button asChild>
-                <Link href="/quiz">Start Quiz</Link>
+                <Link href="/quiz">Começar Quiz</Link>
             </Button>
           </div>
         </div>

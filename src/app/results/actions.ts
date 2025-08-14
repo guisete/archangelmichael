@@ -7,7 +7,7 @@ export async function getResults(score: number): Promise<{ profile: Profile; res
     const determinedProfile = profileData.find(p => score >= p.minScore && score <= p.maxScore);
     
     if (!determinedProfile) {
-        throw new Error('Could not determine profile.');
+        throw new Error('Não foi possível determinar o perfil.');
     }
 
     const resources = await selectPersonalizedResources({ spiritualProfile: determinedProfile.name });

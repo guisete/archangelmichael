@@ -10,41 +10,41 @@ export default function LibraryPage() {
                 <div className="flex justify-center mb-4">
                     <BookOpen className="w-12 h-12 text-accent" />
                 </div>
-                <CardTitle className="text-4xl font-headline">Spiritual Library</CardTitle>
-                <CardDescription className="text-lg">A collection of resources to aid you in your spiritual journey.</CardDescription>
+                <CardTitle className="text-4xl font-headline">Biblioteca Espiritual</CardTitle>
+                <CardDescription className="text-lg">Uma coleção de recursos para auxiliá-lo em sua jornada espiritual.</CardDescription>
             </CardHeader>
             <CardContent>
                 <Accordion type="single" collapsible className="w-full">
                     <AccordionItem value="item-1">
-                        <AccordionTrigger className="text-2xl font-semibold">Prayers to St. Michael</AccordionTrigger>
+                        <AccordionTrigger className="text-2xl font-semibold">Orações a São Miguel</AccordionTrigger>
                         <AccordionContent className="text-lg space-y-4">
-                            <p><strong>Original Prayer to St. Michael the Archangel:</strong><br/>
-                            "O Glorious Prince of the heavenly host, St. Michael the Archangel, defend us in the battle and in the terrible warfare that we are waging against the principalities and powers, against the rulers of this world of darkness, against the evil spirits. Come to the aid of man, whom Almighty God created immortal, made in His own image and likeness, and redeemed at a great price from the tyranny of Satan..."</p>
-                             <p><strong>Short Prayer to St. Michael:</strong><br/>
-                            "Saint Michael the Archangel, defend us in battle. Be our protection against the wickedness and snares of the devil; May God rebuke him, we humbly pray; And do thou, O Prince of the Heavenly Host, by the power of God, cast into hell Satan and all evil spirits who wander through the world for the ruin of souls. Amen."</p>
+                            <p><strong>Oração Original a São Miguel Arcanjo:</strong><br/>
+                            "Ó Glorioso Príncipe da milícia celestial, São Miguel Arcanjo, defendei-nos no combate e na terrível luta que estamos travando contra os principados e potestades, contra os governantes deste mundo de trevas, contra os espíritos malignos. Vinde em auxílio do homem, que Deus Todo-Poderoso criou imortal, fez à Sua imagem e semelhança, e redimiu por um grande preço da tirania de Satanás..."</p>
+                             <p><strong>Pequena Oração a São Miguel:</strong><br/>
+                            "São Miguel Arcanjo, defendei-nos no combate, sede o nosso refúgio contra as maldades e ciladas do demônio. Ordene-lhe Deus, instantemente o pedimos, e vós, príncipe da milícia celestial, pela virtude divina, precipitai no inferno a satanás e a todos os espíritos malignos que andam pelo mundo para perder as almas. Amém."</p>
                         </AccordionContent>
                     </AccordionItem>
                     <AccordionItem value="item-2">
-                        <AccordionTrigger className="text-2xl font-semibold">Daily Meditations</AccordionTrigger>
+                        <AccordionTrigger className="text-2xl font-semibold">Meditações Diárias</AccordionTrigger>
                         <AccordionContent className="text-lg space-y-2">
-                            <p><strong>On Humility:</strong> Reflect on Philippians 2:3, "Do nothing out of selfish ambition or vain conceit. Rather, in humility value others above yourselves." How can you practice humility in your interactions today?</p>
-                            <p><strong>On Trust:</strong> Meditate on Proverbs 3:5-6, "Trust in the Lord with all your heart and lean not on your own understanding; in all your ways submit to him, and he will make your paths straight." Where do you need to place more trust in God?</p>
-                            <p><strong>On Love:</strong> Consider 1 Corinthians 13:4-7. Which aspect of love—patience, kindness, etc.—is God calling you to cultivate more deeply today?</p>
+                            <p><strong>Sobre a Humildade:</strong> Reflita sobre Filipenses 2:3, "Nada façais por partidarismo ou vanglória, mas por humildade, considerando cada um os outros superiores a si mesmo." Como você pode praticar a humildade em suas interações hoje?</p>
+                            <p><strong>Sobre a Confiança:</strong> Medite sobre Provérbios 3:5-6, "Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento. Reconhece-o em todos os teus caminhos, and ele endireitará as tuas veredas." Onde você precisa depositar mais confiança em Deus?</p>
+                            <p><strong>Sobre o Amor:</strong> Considere 1 Coríntios 13:4-7. Qual aspecto do amor — paciência, bondade, etc. — Deus está chamando você para cultivar mais profundamente hoje?</p>
                         </AccordionContent>
                     </AccordionItem>
                     <AccordionItem value="item-3">
-                        <AccordionTrigger className="text-2xl font-semibold">Conversion Testimonies</AccordionTrigger>
+                        <AccordionTrigger className="text-2xl font-semibold">Testemunhos de Conversão</AccordionTrigger>
                         <AccordionContent className="text-lg">
-                            <p>Explore stories of how faith in God and the intercession of the saints have transformed lives. Testimonies remind us of the power of grace and the infinite mercy of God. Seek out stories from saints like St. Augustine or modern figures who have shared their journey from darkness to light. These stories can inspire hope and strengthen your own faith.</p>
+                            <p>Explore histórias de como a fé em Deus e a intercessão dos santos transformaram vidas. Testemunhos nos lembram do poder da graça e da infinita misericórdia de Deus. Procure histórias de santos como Santo Agostinho ou figuras modernas que compartilharam sua jornada das trevas para a luz. Essas histórias podem inspirar esperança e fortalecer sua própria fé.</p>
                         </AccordionContent>
                     </AccordionItem>
                     <AccordionItem value="item-4">
-                        <AccordionTrigger className="text-2xl font-semibold">Practical Tips for Spiritual Growth</AccordionTrigger>
+                        <AccordionTrigger className="text-2xl font-semibold">Dicas Práticas para o Crescimento Espiritual</AccordionTrigger>
                         <AccordionContent className="text-lg space-y-2">
-                            <p><strong>Start Small:</strong> If you're new to daily prayer, begin with just five minutes. Consistency is more important than duration at the start.</p>
-                            <p><strong>Create a Prayer Space:</strong> Designate a small, quiet corner in your home for prayer. Having a physical space can help you mentally and spiritually enter into prayer more easily.</p>
-                            <p><strong>Examine Your Conscience:</strong> End each day with a brief examination of conscience. Thank God for the blessings of the day and ask for forgiveness for your failings. This builds a habit of self-awareness and repentance.</p>
-                            <p><strong>Find a Community:</strong> Faith is not meant to be lived in isolation. Join a Bible study or a prayer group at your local parish to find support and encouragement from fellow believers.</p>
+                            <p><strong>Comece Pequeno:</strong> Se você é novo na oração diária, comece com apenas cinco minutos. A consistência é mais importante do que a duração no início.</p>
+                            <p><strong>Crie um Espaço de Oração:</strong> Designe um canto pequeno e tranquilo em sua casa para a oração. Ter um espaço físico pode ajudá-lo a entrar mental e espiritualmente na oração com mais facilidade.</p>
+                            <p><strong>Examine sua Consciência:</strong> Termine cada dia com um breve exame de consciência. Agradeça a Deus pelas bênçãos do dia e peça perdão por suas falhas. Isso cria o hábito da autoconsciência e do arrependimento.</p>
+                            <p><strong>Encontre uma Comunidade:</strong> A fé não foi feita para ser vivida isoladamente. Junte-se a um estudo bíblico ou a um grupo de oração em sua paróquia local para encontrar apoio e encorajamento de outros fiéis.</p>
                         </AccordionContent>
                     </AccordionItem>
                 </Accordion>
