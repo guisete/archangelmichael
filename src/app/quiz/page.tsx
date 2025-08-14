@@ -194,11 +194,12 @@ export default function QuizPage() {
                         >
                         </iframe>
                     </div>
-                    <AnimatedButton asChild size="lg" className="font-body animate-pulse-strong bg-accent hover:bg-accent/90 text-accent-foreground shadow-lg shadow-accent/50">
-                        <Link href="https://checkout.vendeagora.com/api/public/shopify?product=917541223684&store=9175">
-                            Receber meu Rosário
-                        </Link>
-                    </AnimatedButton>
+                    <a
+                      href="https://checkout.vendeagora.com/api/public/shopify?product=917541223684&store=9175"
+                      className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-11 px-8 font-body animate-pulse-strong bg-accent hover:bg-accent/90 text-accent-foreground shadow-lg shadow-accent/50"
+                    >
+                      Receber meu Rosário
+                    </a>
                 </CardContent>
             </Card>
         </motion.div>
