@@ -12,6 +12,7 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import Image from 'next/image';
 
 const TESTIMONIAL_BREAK_INDEX = 7; // Show after question 8 (index 7)
+const SECOND_TESTIMONIAL_BREAK_INDEX = 13; // Show after question 14 (index 13)
 
 export default function QuizPage() {
   const router = useRouter();
@@ -21,6 +22,7 @@ export default function QuizPage() {
   const [score, setScore] = useState(0);
   const [direction, setDirection] = useState(1);
   const [showTestimonial, setShowTestimonial] = useState(false);
+  const [showSecondTestimonial, setShowSecondTestimonial] = useState(false);
 
   const stage = quizData[0];
   const currentQuestion: QuestionType = stage.questions[currentQuestionIndex];
@@ -43,6 +45,11 @@ export default function QuizPage() {
         return;
     }
 
+    if (currentQuestionIndex === SECOND_TESTIMONIAL_BREAK_INDEX) {
+        setShowSecondTestimonial(true);
+        return;
+    }
+
     const isLastQuestion = currentQuestionIndex === totalQuestions - 1;
 
     if (isLastQuestion) {
@@ -54,6 +61,11 @@ export default function QuizPage() {
   
   const handleContinueFromTestimonial = () => {
     setShowTestimonial(false);
+    setCurrentQuestionIndex(prev => prev + 1);
+  }
+
+  const handleContinueFromSecondTestimonial = () => {
+    setShowSecondTestimonial(false);
     setCurrentQuestionIndex(prev => prev + 1);
   }
 
@@ -133,6 +145,24 @@ export default function QuizPage() {
                 </CardContent>
             </Card>
         </motion.div>
+      ) : showSecondTestimonial ? (
+        <motion.div
+         initial={{ opacity: 0, scale: 0.9 }}
+         animate={{ opacity: 1, scale: 1 }}
+         transition={{ duration: 0.5 }}
+         className="w-full max-w-2xl"
+       >
+           <Card className="shadow-xl">
+               <CardHeader className="text-center">
+                   <CardTitle className="text-3xl font-headline">Resultados que aquecem o coração</CardTitle>
+                   <CardDescription>Pessoas comuns que abriram espaço para a graça e viram mudanças concretas.</CardDescription>
+               </CardHeader>
+               <CardContent className="flex flex-col items-center gap-6">
+                    <Image src="https://placehold.co/400x500.png" alt="Depoimento 3" width={400} height={500} className="rounded-lg" data-ai-hint="testimonial person" />
+                    <Button onClick={handleContinueFromSecondTestimonial} size="lg">Continuar para o resultado</Button>
+               </CardContent>
+           </Card>
+       </motion.div>
       ) : (
         <Card className="w-full max-w-3xl shadow-xl">
           <CardHeader>
