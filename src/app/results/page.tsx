@@ -17,26 +17,57 @@ type ResultsData = {
     resources: SelectPersonalizedResourcesOutput;
 };
 
-function ResultsDisplay() {
+function ResultsContent() {
     const searchParams = useSearchParams();
     const router = useRouter();
-    const score = searchParams.get('score');
+    const scoreParam = searchParams.get('score');
 
     const [data, setData] = useState<ResultsData | null>(null);
     const [error, setError] = useState<string | null>(null);
+    const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        if (score) {
-            getResults(parseInt(score, 10))
-                .then(setData)
-                .catch(err => {
-                    console.error(err);
-                    setError("Falha ao carregar seus resultados. Por favor, tente novamente.");
-                });
-        } else {
+        if (!scoreParam) {
             router.push('/');
+            return;
         }
-    }, [score, router]);
+
+        const score = parseInt(scoreParam, 10);
+        if (isNaN(score)) {
+            setError("Pontuação inválida. Por favor, tente refazer o quiz.");
+            setIsLoading(false);
+            return;
+        }
+
+        let isMounted = true;
+        
+        getResults(score)
+            .then(results => {
+                if (isMounted) {
+                    setData(results);
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                if (isMounted) {
+                    setError("Falha ao carregar seus resultados. Por favor, tente novamente.");
+                }
+            })
+            .finally(() => {
+                if (isMounted) {
+                    setIsLoading(false);
+                }
+            });
+
+        return () => {
+            isMounted = false;
+        };
+
+    }, [scoreParam, router]);
+
+    if (isLoading) {
+        return <LoadingSkeleton />;
+    }
 
     if (error) {
         return (
@@ -46,9 +77,10 @@ function ResultsDisplay() {
             </div>
         );
     }
-
+    
     if (!data) {
-        return <LoadingSkeleton />;
+        // This case should ideally not be reached if loading and error states are handled correctly
+        return null;
     }
 
     const { profile, resources } = data;
@@ -145,7 +177,7 @@ export default function ResultsPage() {
     return (
         <div className="container mx-auto px-4 py-8">
             <Suspense fallback={<LoadingSkeleton />}>
-                <ResultsDisplay />
+                <ResultsContent />
             </Suspense>
         </div>
     );
