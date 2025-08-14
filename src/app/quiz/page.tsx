@@ -231,7 +231,7 @@ export default function QuizPage() {
                           key={option.text}
                           onClick={() => handleAnswer(option.score)}
                           variant="outline"
-                          className="h-auto whitespace-normal text-sm sm:text-base text-center justify-center p-3 md:px-4"
+                          className="h-auto whitespace-normal text-sm sm:text-base p-3 md:px-4 flex items-center justify-center"
                       >
                           {option.text}
                       </AnimatedButton>
