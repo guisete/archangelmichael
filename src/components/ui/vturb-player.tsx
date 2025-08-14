@@ -46,5 +46,5 @@ export function VturbPlayer() {
     }
   }, []);
 
-  return <div ref={containerRef} className="my-6 w-full max-w-md"></div>;
+  return <div ref={containerRef} className="my-2 w-full max-w-md"></div>;
 }
