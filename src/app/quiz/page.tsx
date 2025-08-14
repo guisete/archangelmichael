@@ -10,6 +10,7 @@ import { Progress } from '@/components/ui/progress';
 import { AngelWing } from '@/components/icons/angel-wing';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
+import { Header } from '@/components/layout/header';
 
 export default function QuizPage() {
   const router = useRouter();
@@ -73,102 +74,101 @@ export default function QuizPage() {
     })
   };
   
-  if (!quizStarted) {
-    return (
-      <div className="container mx-auto px-4 py-8 flex flex-col items-center justify-center min-h-[calc(100vh-80px)]">
-        <Card className="w-full max-w-md shadow-xl">
-          <CardHeader>
-            <CardTitle className="text-3xl font-headline text-center">Antes de começarmos...</CardTitle>
-            <CardDescription className="text-center">Qual é o seu nome?</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleStartQuiz} className="flex flex-col gap-4">
-              <Input 
-                value={name} 
-                onChange={(e) => setName(e.target.value)} 
-                placeholder="Digite seu nome" 
-                required 
-                className="text-center text-lg h-12"
-              />
-              <Button type="submit" size="lg">Começar Quiz</Button>
-            </form>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
-
   return (
-    <div className="container mx-auto px-4 py-8 flex flex-col items-center">
-      <Card className="w-full max-w-3xl shadow-xl">
-        <CardHeader>
-          <div className="mb-4">
-            <p className="text-sm text-muted-foreground font-headline">Estágio {currentStageIndex + 1} de {quizData.length}</p>
-            <CardTitle className="text-3xl font-headline">{currentStage.name}</CardTitle>
-            <div className="relative mt-4">
-              <Progress value={(questionsAnswered / totalQuestionsInQuiz) * 100} className="h-3" />
-              <div className="absolute top-1/2 -translate-y-1/2 w-full flex justify-between">
-                {quizData.map((_, index) => (
-                    <AngelWing key={index} className={cn("w-6 h-6 transition-colors", 
-                        index < currentStageIndex ? 'text-accent' : 
-                        index === currentStageIndex ? 'text-accent/70 animate-pulse' : 'text-border'
-                    )} />
-                ))}
-              </div>
-            </div>
-          </div>
-        </CardHeader>
-        <CardContent className="overflow-hidden relative min-h-[22rem]">
-          <AnimatePresence initial={false} custom={direction}>
-            {showStageFeedback ? (
-              <motion.div
-                key="feedback"
-                custom={direction}
-                variants={variants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{ duration: 0.5 }}
-                className="text-center flex flex-col justify-center items-center h-full absolute inset-0 p-4 sm:p-6"
-              >
-                <h2 className="text-2xl font-bold font-headline text-accent">{currentStage.feedback.message}</h2>
-                <p className="mt-4 text-lg italic">"{currentStage.feedback.reflection}"</p>
-                <Button onClick={handleNextStage} className="mt-8">Continuar para o Próximo Estágio</Button>
-              </motion.div>
-            ) : (
-              <motion.div
-                key={currentStageIndex + '-' + currentQuestionIndex}
-                custom={direction}
-                variants={variants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{ duration: 0.5 }}
-                className="absolute inset-0 p-4 sm:p-6 flex flex-col justify-center"
-              >
-                <div className="text-center">
-                    <p className="text-muted-foreground">Pergunta {currentQuestionIndex + 1}/{currentStage.questions.length}</p>
-                    <CardDescription className="text-xl md:text-2xl my-2 md:my-4 min-h-[4rem] md:min-h-[6rem] flex items-center justify-center">
-                      {name}, {currentQuestion.text.charAt(0).toLowerCase() + currentQuestion.text.slice(1)}
-                    </CardDescription>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4 mt-2">
-                    {currentQuestion.options.map((option) => (
-                    <Button
-                        key={option.text}
-                        onClick={() => handleAnswer(option.score)}
-                        variant="outline"
-                        className="h-auto whitespace-normal text-sm text-center justify-center p-2"
-                    >
-                        {option.text}
-                    </Button>
+    <>
+      <Header />
+      <div className="container mx-auto px-4 py-8 flex flex-col items-center min-h-[calc(100vh-80px)] justify-center">
+        {!quizStarted ? (
+          <Card className="w-full max-w-md shadow-xl">
+            <CardHeader>
+              <CardTitle className="text-3xl font-headline text-center">Antes de começarmos...</CardTitle>
+              <CardDescription className="text-center">Qual é o seu nome?</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleStartQuiz} className="flex flex-col gap-4">
+                <Input 
+                  value={name} 
+                  onChange={(e) => setName(e.target.value)} 
+                  placeholder="Digite seu nome" 
+                  required 
+                  className="text-center text-lg h-12"
+                />
+                <Button type="submit" size="lg">Começar Quiz</Button>
+              </form>
+            </CardContent>
+          </Card>
+        ) : (
+          <Card className="w-full max-w-3xl shadow-xl">
+            <CardHeader>
+              <div className="mb-4">
+                <p className="text-sm text-muted-foreground font-headline">Estágio {currentStageIndex + 1} de {quizData.length}</p>
+                <CardTitle className="text-3xl font-headline">{currentStage.name}</CardTitle>
+                <div className="relative mt-4">
+                  <Progress value={(questionsAnswered / totalQuestionsInQuiz) * 100} className="h-3" />
+                  <div className="absolute top-1/2 -translate-y-1/2 w-full flex justify-between">
+                    {quizData.map((_, index) => (
+                        <AngelWing key={index} className={cn("w-6 h-6 transition-colors", 
+                            index < currentStageIndex ? 'text-accent' : 
+                            index === currentStageIndex ? 'text-accent/70 animate-pulse' : 'text-border'
+                        )} />
                     ))}
+                  </div>
                 </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </CardContent>
-      </Card>
-    </div>
+              </div>
+            </CardHeader>
+            <CardContent className="overflow-hidden relative min-h-[24rem]">
+              <AnimatePresence initial={false} custom={direction}>
+                {showStageFeedback ? (
+                  <motion.div
+                    key="feedback"
+                    custom={direction}
+                    variants={variants}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{ duration: 0.5 }}
+                    className="text-center flex flex-col justify-center items-center h-full absolute inset-0 p-4 sm:p-6"
+                  >
+                    <h2 className="text-2xl font-bold font-headline text-accent">{currentStage.feedback.message}</h2>
+                    <p className="mt-4 text-lg italic">"{currentStage.feedback.reflection}"</p>
+                    <Button onClick={handleNextStage} className="mt-8">Continuar para o Próximo Estágio</Button>
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key={currentStageIndex + '-' + currentQuestionIndex}
+                    custom={direction}
+                    variants={variants}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{ duration: 0.5 }}
+                    className="absolute inset-0 p-2 sm:p-4 flex flex-col justify-center"
+                  >
+                    <div className="text-center">
+                        <p className="text-muted-foreground text-sm">Pergunta {currentQuestionIndex + 1}/{currentStage.questions.length}</p>
+                        <CardDescription className="text-base md:text-xl my-2 md:my-3 min-h-[4rem] flex items-center justify-center">
+                          {name}, {currentQuestion.text.charAt(0).toLowerCase() + currentQuestion.text.slice(1)}
+                        </CardDescription>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2">
+                        {currentQuestion.options.map((option) => (
+                        <Button
+                            key={option.text}
+                            onClick={() => handleAnswer(option.score)}
+                            variant="outline"
+                            className="h-auto whitespace-normal text-sm text-center justify-center p-2"
+                        >
+                            {option.text}
+                        </Button>
+                        ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </CardContent>
+          </Card>
+        )}
+      </div>
+    </>
   );
 }

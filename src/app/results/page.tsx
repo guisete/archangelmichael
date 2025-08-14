@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Award, Book, Heart, Flame, Shield, Star, Target } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Header } from "@/components/layout/header";
 
 type ResultsData = {
     profile: Profile;
@@ -175,10 +176,13 @@ function LoadingSkeleton() {
 
 export default function ResultsPage() {
     return (
+      <>
+        <Header />
         <div className="container mx-auto px-4 py-8">
             <Suspense fallback={<LoadingSkeleton />}>
                 <ResultsContent />
             </Suspense>
         </div>
+      </>
     );
 }
