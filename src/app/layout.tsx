@@ -37,6 +37,7 @@ export default function RootLayout({
           {children}
         </main>
         <Toaster />
+        <Script src="https://scripts.converteai.net/eb579881-cd3f-4188-ab9e-e6a7a2bb9f69/players/689e516094343208504f0cfd/v4/player.js" strategy="lazyOnload" async />
       </body>
     </html>
   );
