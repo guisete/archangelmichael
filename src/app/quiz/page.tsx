@@ -158,7 +158,7 @@ export default function QuizPage() {
                    <CardDescription>Pessoas comuns que abriram espaço para a graça e viram mudanças concretas.</CardDescription>
                </CardHeader>
                <CardContent className="flex flex-col items-center gap-6">
-                    <Image src="https://placehold.co/400x500.png" alt="Depoimento 3" width={400} height={500} className="rounded-lg" data-ai-hint="testimonial person" />
+                    <Image src="https://i.imgur.com/cz8iobZ.png" alt="Depoimento 3" width={400} height={500} className="rounded-lg" data-ai-hint="testimonial person" />
                     <Button onClick={handleContinueFromSecondTestimonial} size="lg">Continuar para o resultado</Button>
                </CardContent>
            </Card>
