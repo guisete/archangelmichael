@@ -184,7 +184,7 @@ export default function QuizPage() {
                 </CardHeader>
                 <CardContent className="flex flex-col items-center gap-6">
                     <div style={{margin: '0 auto', width: '100%', maxWidth: '400px'}}>
-                      <vturb-smartplayer id="vid-689e516094343208504f0cfd"></vturb-smartplayer>
+                      <vturb-smartplayer id="vid_689e516094343208504f0cfd"></vturb-smartplayer>
                     </div>
                     <a
                       href="https://checkout.vendeagora.com/api/public/shopify?product=917541223684&store=9175"
