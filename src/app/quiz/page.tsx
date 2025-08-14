@@ -1,0 +1,142 @@
+'use client';
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { motion, AnimatePresence } from 'framer-motion';
+import { quizData, Stage, Question as QuestionType } from '@/lib/quiz-data';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Progress } from '@/components/ui/progress';
+import { AngelWing } from '@/components/icons/angel-wing';
+
+export default function QuizPage() {
+  const router = useRouter();
+  const [currentStageIndex, setCurrentStageIndex] = useState(0);
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [score, setScore] = useState(0);
+  const [showStageFeedback, setShowStageFeedback] = useState(false);
+  const [direction, setDirection] = useState(1);
+
+  const currentStage: Stage = quizData[currentStageIndex];
+  const currentQuestion: QuestionType = currentStage.questions[currentQuestionIndex];
+  const totalQuestionsInQuiz = quizData.reduce((acc, stage) => acc + stage.questions.length, 0);
+  const questionsAnswered = quizData.slice(0, currentStageIndex).reduce((acc, stage) => acc + stage.questions.length, 0) + currentQuestionIndex;
+
+  const handleAnswer = (optionScore: number) => {
+    setDirection(1);
+    setScore(prev => prev + optionScore);
+
+    const isLastQuestionInStage = currentQuestionIndex === currentStage.questions.length - 1;
+    const isLastStage = currentStageIndex === quizData.length - 1;
+
+    if (isLastQuestionInStage) {
+      if (isLastStage) {
+        router.push(`/results?score=${score + optionScore}`);
+      } else {
+        setShowStageFeedback(true);
+      }
+    } else {
+      setCurrentQuestionIndex(prev => prev + 1);
+    }
+  };
+
+  const handleNextStage = () => {
+    setDirection(1);
+    setCurrentStageIndex(prev => prev + 1);
+    setCurrentQuestionIndex(0);
+    setShowStageFeedback(false);
+  };
+  
+  const variants = {
+    enter: (direction: number) => ({
+      x: direction > 0 ? '100%' : '-100%',
+      opacity: 0
+    }),
+    center: {
+      x: 0,
+      opacity: 1
+    },
+    exit: (direction: number) => ({
+      x: direction < 0 ? '100%' : '-100%',
+      opacity: 0
+    })
+  };
+
+  return (
+    <div className="container mx-auto px-4 py-8 flex flex-col items-center">
+      <Card className="w-full max-w-3xl shadow-xl">
+        <CardHeader>
+          <div className="mb-4">
+            <p className="text-sm text-muted-foreground font-headline">Stage {currentStageIndex + 1} of {quizData.length}</p>
+            <CardTitle className="text-3xl font-headline">{currentStage.name}</CardTitle>
+            <div className="relative mt-4">
+              <Progress value={(questionsAnswered / totalQuestionsInQuiz) * 100} className="h-3" />
+              <div className="absolute top-1/2 -translate-y-1/2 w-full flex justify-between">
+                {quizData.map((_, index) => (
+                    <AngelWing key={index} className={cn("w-6 h-6 transition-colors", 
+                        index < currentStageIndex ? 'text-accent' : 
+                        index === currentStageIndex ? 'text-accent/70 animate-pulse' : 'text-border'
+                    )} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent className="overflow-hidden relative h-96">
+          <AnimatePresence initial={false} custom={direction}>
+            {showStageFeedback ? (
+              <motion.div
+                key="feedback"
+                custom={direction}
+                variants={variants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.5 }}
+                className="text-center flex flex-col justify-center items-center h-full absolute inset-0 p-6"
+              >
+                <h2 className="text-2xl font-bold font-headline text-accent">{currentStage.feedback.message}</h2>
+                <p className="mt-4 text-lg italic">"{currentStage.feedback.reflection}"</p>
+                <Button onClick={handleNextStage} className="mt-8">Continue to Next Stage</Button>
+              </motion.div>
+            ) : (
+              <motion.div
+                key={currentStageIndex + '-' + currentQuestionIndex}
+                custom={direction}
+                variants={variants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.5 }}
+                className="absolute inset-0 p-6"
+              >
+                <div className="text-center">
+                    <p className="text-muted-foreground">Question {currentQuestionIndex + 1}/{currentStage.questions.length}</p>
+                    <CardDescription className="text-2xl my-6 min-h-[6rem] flex items-center justify-center">
+                    {currentQuestion.text}
+                    </CardDescription>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    {currentQuestion.options.map((option) => (
+                    <Button
+                        key={option.text}
+                        onClick={() => handleAnswer(option.score)}
+                        variant="outline"
+                        className="text-md h-auto py-4 whitespace-normal"
+                    >
+                        {option.text}
+                    </Button>
+                    ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+function cn(arg0: string, arg1: string): string | undefined {
+    return [arg0, arg1].filter(Boolean).join(' ');
+}

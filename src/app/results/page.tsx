@@ -1,0 +1,152 @@
+'use client';
+
+import { Suspense, useEffect, useState } from "react";
+import { useSearchParams, useRouter } from "next/navigation";
+import Link from "next/link";
+import { getResults } from "./actions";
+import { type Profile } from "@/lib/quiz-data";
+import { type SelectPersonalizedResourcesOutput } from "@/ai/flows/select-personalized-resources";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Award, Book, Heart, Pray, Shield, Star, Target } from "lucide-react";
+import { Skeleton } from "@/components/ui/skeleton";
+
+type ResultsData = {
+    profile: Profile;
+    resources: SelectPersonalizedResourcesOutput;
+};
+
+function ResultsDisplay() {
+    const searchParams = useSearchParams();
+    const router = useRouter();
+    const score = searchParams.get('score');
+
+    const [data, setData] = useState<ResultsData | null>(null);
+    const [error, setError] = useState<string | null>(null);
+
+    useEffect(() => {
+        if (score) {
+            getResults(parseInt(score, 10))
+                .then(setData)
+                .catch(err => {
+                    console.error(err);
+                    setError("Failed to load your results. Please try again.");
+                });
+        } else {
+            router.push('/');
+        }
+    }, [score, router]);
+
+    if (error) {
+        return (
+            <div className="text-center text-destructive">
+                <p>{error}</p>
+                <Button asChild className="mt-4"><Link href="/quiz">Try Again</Link></Button>
+            </div>
+        );
+    }
+
+    if (!data) {
+        return <LoadingSkeleton />;
+    }
+
+    const { profile, resources } = data;
+    
+    const resourceItems = [
+        { icon: Pray, title: "Recommended Prayer", content: resources.prayer },
+        { icon: Heart, title: "Recommended Novena", content: resources.novena },
+        { icon: Star, title: "40-Day Growth Plan", content: resources.growthPlan },
+        { icon: Book, title: "Reading List", content: resources.readingList },
+        { icon: Target, title: "Weekly Purpose", content: resources.weeklyPurpose },
+        { icon: Shield, title: "Special Intentions", content: resources.specialIntentions },
+    ];
+
+    return (
+        <div className="w-full max-w-4xl mx-auto">
+            <Card className="mb-8 text-center shadow-xl">
+                <CardHeader>
+                    <div className="flex justify-center mb-4">
+                        <Award className="w-16 h-16 text-accent" />
+                    </div>
+                    <p className="text-lg font-semibold text-muted-foreground">Your Spiritual Profile</p>
+                    <CardTitle className="text-5xl font-headline">{profile.name}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <p className="text-lg text-muted-foreground max-w-2xl mx-auto">{profile.description}</p>
+                </CardContent>
+            </Card>
+
+            <Card className="shadow-xl">
+                <CardHeader>
+                    <CardTitle className="font-headline text-3xl text-center">Your Personalized Resources</CardTitle>
+                    <CardDescription className="text-center">Here is some guidance for your spiritual journey, selected just for you.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <Accordion type="single" collapsible defaultValue={resourceItems[0].title}>
+                        {resourceItems.map((item, index) => (
+                             <AccordionItem value={item.title} key={index}>
+                                <AccordionTrigger className="text-xl font-semibold">
+                                    <div className="flex items-center gap-4">
+                                        <item.icon className="w-6 h-6 text-accent" />
+                                        {item.title}
+                                    </div>
+                                </AccordionTrigger>
+                                <AccordionContent className="text-lg pl-10">
+                                    {item.content}
+                                </AccordionContent>
+                            </AccordionItem>
+                        ))}
+                    </Accordion>
+                </CardContent>
+            </Card>
+            
+            <div className="text-center mt-8">
+                <Button asChild size="lg">
+                    <Link href="/quiz">Retake the Quiz</Link>
+                </Button>
+            </div>
+        </div>
+    );
+}
+
+function LoadingSkeleton() {
+    return (
+        <div className="w-full max-w-4xl mx-auto">
+            <Card className="mb-8 text-center">
+                <CardHeader>
+                    <div className="flex justify-center mb-4">
+                        <Skeleton className="w-16 h-16 rounded-full" />
+                    </div>
+                    <Skeleton className="h-6 w-1/2 mx-auto" />
+                    <Skeleton className="h-12 w-3/4 mx-auto mt-2" />
+                </CardHeader>
+                <CardContent>
+                    <Skeleton className="h-5 w-full" />
+                    <Skeleton className="h-5 w-2/3 mx-auto mt-2" />
+                </CardContent>
+            </Card>
+             <Card>
+                <CardHeader>
+                    <Skeleton className="h-8 w-1/2 mx-auto" />
+                    <Skeleton className="h-5 w-3/4 mx-auto mt-2" />
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    <Skeleton className="h-12 w-full" />
+                    <Skeleton className="h-12 w-full" />
+                    <Skeleton className="h-12 w-full" />
+                </CardContent>
+            </Card>
+        </div>
+    );
+}
+
+export default function ResultsPage() {
+    return (
+        <div className="container mx-auto px-4 py-8">
+            <Suspense fallback={<LoadingSkeleton />}>
+                <ResultsDisplay />
+            </Suspense>
+        </div>
+    );
+}
