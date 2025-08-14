@@ -194,7 +194,7 @@ export default function QuizPage() {
                         >
                         </iframe>
                     </div>
-                    <AnimatedButton asChild size="lg" className="animate-pulse-strong bg-accent hover:bg-accent/90 text-accent-foreground shadow-lg shadow-accent/50">
+                    <AnimatedButton asChild size="lg" className="font-body animate-pulse-strong bg-accent hover:bg-accent/90 text-accent-foreground shadow-lg shadow-accent/50">
                         <Link href="https://checkout.vendeagora.com/api/public/shopify?product=917541223684&store=9175">
                             Receber meu Rosário
                         </Link>
