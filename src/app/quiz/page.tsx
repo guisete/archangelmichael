@@ -181,8 +181,16 @@ export default function QuizPage() {
                     <CardDescription>Veja uma mensagem especial para você.</CardDescription>
                 </CardHeader>
                 <CardContent className="flex flex-col items-center gap-6">
-                    <div className="w-full aspect-video bg-muted rounded-lg flex items-center justify-center">
-                        <span className="text-muted-foreground">O link do seu vídeo aparecerá aqui</span>
+                    <div style={{padding:'177.78% 0 0 0',position:'relative', width: '100%'}}>
+                        <iframe 
+                            src="https://player.vimeo.com/video/1110079238?badge=0&autopause=0&player_id=0&app_id=58479" 
+                            frameBorder="0" 
+                            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" 
+                            style={{position:'absolute',top:0,left:0,width:'100%',height:'100%'}} 
+                            title="Finalization Video"
+                            allowFullScreen
+                        >
+                        </iframe>
                     </div>
                     <Button onClick={handleGoToResults} size="lg">Ver Meus Resultados</Button>
                 </CardContent>
