@@ -17,7 +17,7 @@ export default function Home() {
         </CardHeader>
         <CardContent>
           <p className="mb-8 text-muted-foreground">
-            Embarque em uma jornada de 9 estágios de autorreflexão baseada nos nove coros de anjos. Responda a 40 perguntas para entender seu estado espiritual e desvendar um caminho para uma fé e crescimento mais profundos.
+            Participe de um quiz espiritual, acumule pontos e ganhe um presente especial: um Rosário de pedras naturais.
           </p>
           <Button asChild size="lg" className="font-bold text-lg">
             <Link href="/quiz">
