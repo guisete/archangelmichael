@@ -118,7 +118,7 @@ export default function QuizPage() {
             </div>
           </div>
         </CardHeader>
-        <CardContent className="overflow-hidden relative h-96">
+        <CardContent className="overflow-hidden relative min-h-[22rem]">
           <AnimatePresence initial={false} custom={direction}>
             {showStageFeedback ? (
               <motion.div
@@ -144,11 +144,11 @@ export default function QuizPage() {
                 animate="center"
                 exit="exit"
                 transition={{ duration: 0.5 }}
-                className="absolute inset-0 p-6"
+                className="absolute inset-0 p-6 flex flex-col justify-center"
               >
                 <div className="text-center">
                     <p className="text-muted-foreground">Pergunta {currentQuestionIndex + 1}/{currentStage.questions.length}</p>
-                    <CardDescription className="text-2xl my-6 min-h-[6rem] flex items-center justify-center">
+                    <CardDescription className="text-2xl my-4 min-h-[6rem] flex items-center justify-center">
                       {name}, {currentQuestion.text.charAt(0).toLowerCase() + currentQuestion.text.slice(1)}
                     </CardDescription>
                 </div>
