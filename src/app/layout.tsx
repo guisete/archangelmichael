@@ -1,3 +1,4 @@
+
 import type { Metadata } from 'next';
 import { Cinzel } from 'next/font/google';
 import { Toaster } from "@/components/ui/toaster";
@@ -26,6 +27,13 @@ export default function RootLayout({
           {children}
         </main>
         <Toaster />
+        <script
+          src="https://cdn.utmify.com.br/scripts/utms/latest.js"
+          data-utmify-prevent-xcod-sck
+          data-utmify-prevent-subids
+          async
+          defer
+        ></script>
       </body>
     </html>
   );
