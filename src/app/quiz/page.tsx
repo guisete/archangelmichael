@@ -112,7 +112,7 @@ export default function QuizPage() {
                   onChange={(e) => setName(e.target.value)} 
                   placeholder="Digite seu nome" 
                   required 
-                  className="text-center text-lg h-12"
+                  className="text-center text-lg h-12 bg-white text-black placeholder:text-neutral-500"
                 />
                 <AnimatedButton type="submit" size="lg">Começar Quiz</AnimatedButton>
               </form>
