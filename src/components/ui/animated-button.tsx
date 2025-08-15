@@ -12,6 +12,7 @@ interface AnimatedButtonProps extends ButtonProps, Omit<MotionProps, 'as'> {}
 const AnimatedButton = React.forwardRef<HTMLButtonElement, AnimatedButtonProps>(
   ({ asChild = false, className, children, ...props }, ref) => {
     const Comp = asChild ? motion(Slot) : motion(Button);
+    
     return (
       <Comp
         ref={ref}
