@@ -12,7 +12,7 @@
 
 ## Style Guidelines:
 
-- Primary color: Light gold (#F7EE92), symbolizing peace and spirituality.
+- Primary color: Light gold (#B6A225), symbolizing peace and spirituality.
 - Background color: Very light desaturated yellow (#FAF9E3), providing a serene backdrop.
 - Accent color: Gold (#FFD700) for highlights and important elements, representing divinity.
 - Body and headline font: 'Alegreya', a humanist serif for elegance and readability.
