@@ -4,14 +4,14 @@
 
 @layer base {
   :root {
-    --background: 55 100% 15%;
+    --background: 55 100% 12%;
     --foreground: 43 100% 37%;
-    --card: 251 100% 6%;
+    --card: 55 100% 15%;
     --card-foreground: 43 100% 37%;
     --popover: 251 100% 4%;
     --popover-foreground: 43 100% 37%;
-    --primary: 0 0% 100%;
-    --primary-foreground: 0 0% 0%;
+    --primary: 55 100% 15%;
+    --primary-foreground: 0 0% 100%;
     --secondary: 0 0% 98%;
     --secondary-foreground: 0 0% 9%;
     --muted: 221 82% 15%;
@@ -32,14 +32,14 @@
   }
  
   .dark {
-    --background: 55 100% 15%;
+    --background: 55 100% 12%;
     --foreground: 43 100% 37%;
-    --card: 251 100% 6%;
+    --card: 55 100% 15%;
     --card-foreground: 43 100% 37%;
     --popover: 251 100% 4%;
     --popover-foreground: 43 100% 37%;
-    --primary: 0 0% 100%;
-    --primary-foreground: 0 0% 0%;
+    --primary: 55 100% 15%;
+    --primary-foreground: 0 0% 100%;
     --secondary: 0 0% 98%;
     --secondary-foreground: 0 0% 9%;
     --muted: 221 82% 15%;
@@ -65,5 +65,10 @@
   }
   body {
     @apply bg-background text-foreground;
+    background-image: url('https://i.imgur.com/h9LXQsD.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
   }
 }
