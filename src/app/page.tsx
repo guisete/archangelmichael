@@ -1,12 +1,18 @@
 
 'use client';
 
-import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowRight } from 'lucide-react';
 import { AnimatedButton } from '@/components/ui/animated-button';
 
 export default function Home() {
+  const router = useRouter();
+
+  const handleNavigate = () => {
+    router.push('/quiz');
+  };
+
   return (
     <>
       <div className="container mx-auto px-4 py-8 sm:py-16 flex items-center justify-center min-h-[calc(100vh-5rem)]">
@@ -23,11 +29,15 @@ export default function Home() {
             <p className="mb-8 text-muted-foreground">
               Participe de um quiz espiritual, acumule pontos e ganhe um presente especial: um <strong className="font-bold text-foreground">Rosário de pedras naturais.</strong>
             </p>
-             <Link href="/quiz">
-                <AnimatedButton size="lg" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="text-lg font-bold">
-                    Comece Sua Jornada <ArrowRight className="ml-2" />
-                </AnimatedButton>
-            </Link>
+             <AnimatedButton
+                onClick={handleNavigate}
+                size="lg"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="text-lg font-bold"
+              >
+                Comece Sua Jornada <ArrowRight className="ml-2" />
+              </AnimatedButton>
           </CardContent>
         </Card>
       </div>
