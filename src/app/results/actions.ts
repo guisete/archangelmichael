@@ -12,5 +12,15 @@ export async function getResults(score: number): Promise<{ profile: Profile; res
 
     const resources = await selectPersonalizedResources({ spiritualProfile: determinedProfile.name });
 
-    return { profile: determinedProfile, resources };
+    // Fallback in case the AI call fails or returns an empty object
+    const safeResources: SelectPersonalizedResourcesOutput = resources || {
+        prayer: '',
+        novena: '',
+        growthPlan: '',
+        readingList: '',
+        weeklyPurpose: '',
+        specialIntentions: '',
+    };
+
+    return { profile: determinedProfile, resources: safeResources };
 }
