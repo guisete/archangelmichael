@@ -87,12 +87,12 @@ function ResultsContent() {
     const { profile, resources } = data;
     
     const resourceItems = [
-        { icon: Flame, title: "Oração Recomendada", content: resources.prayer },
-        { icon: Heart, title: "Novena Recomendada", content: resources.novena },
-        { icon: Star, title: "Plano de Crescimento de 40 Dias", content: resources.growthPlan },
-        { icon: Book, title: "Lista de Leitura", content: resources.readingList },
-        { icon: Target, title: "Propósito Semanal", content: resources.weeklyPurpose },
-        { icon: Shield, title: "Intenções Especiais", content: resources.specialIntentions },
+        { icon: Flame, title: "Oração Recomendada", content: resources.prayer || '' },
+        { icon: Heart, title: "Novena Recomendada", content: resources.novena || '' },
+        { icon: Star, title: "Plano de Crescimento de 40 Dias", content: resources.growthPlan || '' },
+        { icon: Book, title: "Lista de Leitura", content: resources.readingList || '' },
+        { icon: Target, title: "Propósito Semanal", content: resources.weeklyPurpose || '' },
+        { icon: Shield, title: "Intenções Especiais", content: resources.specialIntentions || '' },
     ];
 
     return (
@@ -126,7 +126,7 @@ function ResultsContent() {
                                     </div>
                                 </AccordionTrigger>
                                 <AccordionContent className="text-lg pl-10">
-                                    {item.content || ''}
+                                    {item.content}
                                 </AccordionContent>
                             </AccordionItem>
                         ))}
@@ -135,8 +135,8 @@ function ResultsContent() {
             </Card>
             
             <div className="text-center mt-8">
-                <AnimatedButton asChild size="lg">
-                    <Link href="/quiz">Refazer o Quiz</Link>
+                <AnimatedButton size="lg" onClick={() => router.push('/quiz')}>
+                    Refazer o Quiz
                 </AnimatedButton>
             </div>
         </div>
