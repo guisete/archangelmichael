@@ -24,16 +24,14 @@ export default function Home() {
             <p className="mb-8 text-muted-foreground">
               Participe de um quiz espiritual, acumule pontos e ganhe um presente especial: um <strong className="font-bold text-foreground">Rosário de pedras naturais.</strong>
             </p>
-             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <AnimatedButton asChild size="lg">
-                  <Link 
-                    href="/quiz"
-                    className="text-lg font-bold"
-                  >
-                    Comece Sua Jornada <ArrowRight className="ml-2" />
-                  </Link>
-                </AnimatedButton>
-            </motion.div>
+             <AnimatedButton asChild size="lg" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+              <Link 
+                href="/quiz"
+                className="text-lg font-bold"
+              >
+                Comece Sua Jornada <ArrowRight className="ml-2" />
+              </Link>
+            </AnimatedButton>
           </CardContent>
         </Card>
       </div>
