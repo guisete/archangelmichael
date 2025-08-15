@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { Cinzel } from 'next/font/google';
 import { Toaster } from "@/components/ui/toaster";
-import { Header } from '@/components/layout/header';
 import './globals.css';
 
 const cinzel = Cinzel({
@@ -23,7 +22,6 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className={`${cinzel.variable} dark`} suppressHydrationWarning>
       <body className="font-body antialiased bg-background text-foreground min-h-screen flex flex-col">
-        <Header />
         <main className="flex-grow">
           {children}
         </main>
