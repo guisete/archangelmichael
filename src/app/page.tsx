@@ -23,8 +23,8 @@ export default function Home() {
             <p className="mb-8 text-muted-foreground">
               Participe de um quiz espiritual, acumule pontos e ganhe um presente especial: um <strong className="font-bold text-foreground">Rosário de pedras naturais.</strong>
             </p>
-             <Link href="/quiz" passHref legacyBehavior>
-                <AnimatedButton as="a" size="lg" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="text-lg font-bold">
+             <Link href="/quiz">
+                <AnimatedButton size="lg" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="text-lg font-bold">
                     Comece Sua Jornada <ArrowRight className="ml-2" />
                 </AnimatedButton>
             </Link>
