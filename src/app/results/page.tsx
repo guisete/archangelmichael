@@ -126,7 +126,7 @@ function ResultsContent() {
                                     </div>
                                 </AccordionTrigger>
                                 <AccordionContent className="text-lg pl-10">
-                                    {item.content}
+                                    {item.content || ''}
                                 </AccordionContent>
                             </AccordionItem>
                         ))}
