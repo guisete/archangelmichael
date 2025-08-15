@@ -17,8 +17,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        body: ['Cinzel', 'serif'],
-        headline: ['Cinzel', 'serif'],
+        body: ['var(--font-cinzel)', 'serif'],
+        headline: ['var(--font-cinzel)', 'serif'],
         code: ['monospace'],
       },
       colors: {

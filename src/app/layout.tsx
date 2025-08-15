@@ -1,7 +1,14 @@
 import type { Metadata } from 'next';
+import { Cinzel } from 'next/font/google';
 import { Toaster } from "@/components/ui/toaster";
-import Script from 'next/script';
+import { Header } from '@/components/layout/header';
 import './globals.css';
+
+const cinzel = Cinzel({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-cinzel',
+});
 
 export const metadata: Metadata = {
   title: 'Check-In Espiritual Arcanjo Miguel',
@@ -14,13 +21,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className="dark" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet" />
-      </head>
+    <html lang="pt-BR" className={`${cinzel.variable} dark`} suppressHydrationWarning>
       <body className="font-body antialiased bg-background text-foreground min-h-screen flex flex-col">
+        <Header />
         <main className="flex-grow">
           {children}
         </main>
