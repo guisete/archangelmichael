@@ -4,7 +4,6 @@
 import Link from 'next/link';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowRight } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { AnimatedButton } from '@/components/ui/animated-button';
 
 export default function Home() {
@@ -24,14 +23,11 @@ export default function Home() {
             <p className="mb-8 text-muted-foreground">
               Participe de um quiz espiritual, acumule pontos e ganhe um presente especial: um <strong className="font-bold text-foreground">Rosário de pedras naturais.</strong>
             </p>
-             <AnimatedButton asChild size="lg" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <Link 
-                href="/quiz"
-                className="text-lg font-bold"
-              >
-                Comece Sua Jornada <ArrowRight className="ml-2" />
-              </Link>
-            </AnimatedButton>
+             <Link href="/quiz" passHref legacyBehavior>
+                <AnimatedButton as="a" size="lg" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="text-lg font-bold">
+                    Comece Sua Jornada <ArrowRight className="ml-2" />
+                </AnimatedButton>
+            </Link>
           </CardContent>
         </Card>
       </div>

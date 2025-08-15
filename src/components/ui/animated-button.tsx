@@ -7,11 +7,18 @@ import { cn } from '@/lib/utils';
 import { Slot } from '@radix-ui/react-slot';
 import React from 'react';
 
-interface AnimatedButtonProps extends ButtonProps, Omit<MotionProps, 'as'> {}
+// Combine ButtonProps and MotionProps, but allow 'as' from MotionProps
+interface AnimatedButtonProps extends Omit<ButtonProps, 'as'>, Omit<MotionProps, 'children'> {
+    as?: React.ElementType | string;
+    asChild?: boolean;
+}
+
 
 const AnimatedButton = React.forwardRef<HTMLButtonElement, AnimatedButtonProps>(
-  ({ asChild = false, className, children, ...props }, ref) => {
-    const Comp = asChild ? motion(Slot) : motion(Button);
+  ({ as, asChild, className, children, ...props }, ref) => {
+    // Determine the component to render. 'as' prop takes precedence for polymorphism.
+    // If asChild is true, use Slot. Otherwise, use the provided 'as' or fallback to Button.
+    const Comp = asChild ? motion(Slot) : motion(as || Button);
     
     return (
       <Comp
